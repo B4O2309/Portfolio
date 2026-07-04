@@ -74,11 +74,7 @@ export default function HomePage() {
                   className="flex items-center gap-2 text-[10px] tracking-[0.3em] font-bold"
                   style={{ color: "var(--red)", fontFamily: "var(--font-mono)" }}
                 >
-                  <span
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ background: "var(--red)", boxShadow: "0 0 6px var(--red)" }}
-                  />
-                  UNITY DEV · RAINBOW5S STUDIO · 2026
+                  UNITY DEV · RAINBOW5S GAME STUDIO · 2026
                 </span>
               </div>
 
