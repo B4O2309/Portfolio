@@ -1,11 +1,11 @@
-import { Download, MapPin, Calendar, GraduationCap, Gamepad2, Target, Wrench } from "lucide-react";
+import { Download, MapPin, Calendar, GraduationCap, Gamepad2, Target, Wrench, Briefcase } from "lucide-react";
 import { Tag } from "@/components/ui/Tag";
 import { Footer } from "@/components/layout/Footer";
-import { mockEducation } from "@/lib/mockData";
+import { mockEducation, mockJobs } from "@/lib/mockData";
 
 export const metadata = {
   title: "Resume — Nguyen Hoang Gia Bao",
-  description: "Game developer resume of Nguyen Hoang Gia Bao — Unity, C#, Photon Fusion.",
+  description: "Resume of Nguyen Hoang Gia Bao — Unity Game Developer at Rainbow5S Game Studio. Unity, C#, Photon Fusion.",
 };
 
 const gameSkills = ["Unity", "C#", "Photon Fusion", "Photon Voice", "2D", "3D", "NavMesh AI", "Animation State Machine", "URP"];
@@ -83,14 +83,14 @@ export default function ResumePage() {
               className="text-sm leading-[1.85] max-w-2xl"
               style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}
             >
-              Computing student at the University of Greenwich, currently completing a
-              Game Programming diploma at VTC Academy. Shipped four Unity titles spanning 2D platformer,
+              Unity Game Developer at Rainbow5S Game Studio, currently completing a
+              Game Programming diploma at VTC Academy while studying Computing at the
+              University of Greenwich. Shipped four Unity titles spanning 2D platformer,
               2D top-down ARPG, and first-person 3D co-op survival, implementing gameplay
               systems including NavMesh-driven wildlife AI, melee combat with hitbox
               timing, and authoritative multiplayer networking via Photon Fusion in a
-              4-player co-op survival game. Seeking a game development internship or
-              fresher role to contribute to shipped products in a professional team
-              environment.
+              4-player co-op survival game. Now contributing to shipped titles as part
+              of a professional studio team.
             </p>
 
             <div className="flex items-center gap-5 mt-4">
@@ -253,6 +253,55 @@ export default function ResumePage() {
             </div>
           </div>
         </section>
+
+        {/* ── EXPERIENCE ───────────────────────────────── */}
+        {mockJobs.length > 0 && (
+          <section>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-8 h-px" style={{ background: "var(--primary)" }} />
+              <Briefcase size={16} style={{ color: "var(--primary)" }} />
+              <h2
+                className="text-3xl"
+                style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
+              >
+                Experience
+              </h2>
+            </div>
+
+            <div className="space-y-5">
+              {mockJobs.map((job) => (
+                <div
+                  key={job.id}
+                  className="border p-7"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border-md)", borderRadius: "2px" }}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
+                    <h3 className="text-xl" style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}>
+                      {job.jobTitle}
+                    </h3>
+                    <span className="text-[10px] tracking-[0.2em]" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
+                      {job.startDate} — {job.endDate ?? "Present"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] mb-1" style={{ color: "var(--game)", fontFamily: "var(--font-mono)" }}>
+                    {job.company}
+                  </p>
+                  <p className="flex items-center gap-1.5 text-[11px] mb-4" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
+                    <MapPin size={10} /> {job.location}
+                  </p>
+                  <p className="text-[12px] leading-relaxed mb-4" style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>
+                    {job.summary}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {job.tags.map((tag) => (
+                      <Tag key={tag} variant="game">{tag}</Tag>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ── PROJECTS ─────────────────────────────────── */}
         <section>

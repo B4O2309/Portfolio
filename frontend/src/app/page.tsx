@@ -78,7 +78,7 @@ export default function HomePage() {
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ background: "var(--red)", boxShadow: "0 0 6px var(--red)" }}
                   />
-                  AVAILABLE FOR WORK · 2026
+                  UNITY DEV @ RAINBOW5S · 2026
                 </span>
               </div>
 
@@ -124,10 +124,10 @@ export default function HomePage() {
                 className="text-[13px] leading-[1.85] max-w-lg mb-10 fade-up delay-300"
                 style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}
               >
-                Game developer completing a diploma at VTC Academy, currently studying
-                Computing at the University of Greenwich. Passionate about game
-                development and the process of turning an idea into something that
-                actually feels good to play.
+                Unity Game Developer at Rainbow5S Game Studio, completing a diploma at
+                VTC Academy and studying Computing at the University of Greenwich in
+                parallel. Passionate about game development and the process of turning
+                an idea into something that actually feels good to play.
               </p>
 
               {/* CTAs */}

@@ -1830,7 +1830,39 @@ The current notification system is fire-and-forget — if the client is offline 
 
 
 
-export const mockJobs: Job[] = [];
+export const mockJobs: Job[] = [
+
+  {
+
+    id: 1,
+
+    jobTitle: "Unity Game Developer",
+
+    company: "Rainbow5S Game Studio",
+
+    location: "Ho Chi Minh City, Vietnam",
+
+    summary:
+
+      "Working as a Unity Game Developer at Rainbow5S Game Studio, contributing to gameplay systems and features in Unity/C# on the studio's active projects.",
+
+    content: "",
+
+    tags: ["Unity", "C#", "Gameplay Programming", "Game Development"],
+
+    startDate: "Jun 2026",
+
+    endDate: null,
+
+    order: 1,
+
+    createdAt: "2026-06-01T00:00:00Z",
+
+    updatedAt: "2026-06-01T00:00:00Z",
+
+  },
+
+];
 
 
 
