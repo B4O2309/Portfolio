@@ -78,7 +78,7 @@ export default function HomePage() {
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ background: "var(--red)", boxShadow: "0 0 6px var(--red)" }}
                   />
-                  UNITY DEV @ RAINBOW5S · 2026
+                  UNITY DEV · RAINBOW5S STUDIO · 2026
                 </span>
               </div>
 
