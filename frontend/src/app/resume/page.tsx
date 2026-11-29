@@ -1,476 +1,179 @@
-import { Download, MapPin, Calendar, GraduationCap, Gamepad2, Target, Wrench, Briefcase } from "lucide-react";
-import { Tag } from "@/components/ui/Tag";
+import Link from "next/link";
+import {
+  ArrowRight, Award, Briefcase, Download, Gamepad2, Github, GraduationCap,
+  Languages, Mail, MapPin, Phone, type LucideIcon,
+} from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { mockEducation, mockJobs } from "@/lib/mockData";
 
 export const metadata = {
   title: "Resume — Nguyen Hoang Gia Bao",
-  description: "Resume of Nguyen Hoang Gia Bao — Unity Game Developer at Rainbow5S Game Studio. Unity, C#, Photon Fusion.",
+  description: "Nguyen Hoang Gia Bao is a Unity Game Developer at Rainbow 5S Game Studio, building C# gameplay systems and custom Unity Editor tools for casual and puzzle games.",
 };
 
-const gameSkills = ["Unity", "C#", "Photon Fusion", "Photon Voice", "2D", "3D", "NavMesh AI", "Animation State Machine", "URP"];
-const toolSkills = ["Adobe Photoshop", "Adobe After Effects", "Adobe Audition", "Aseprite", "Figma", "GitHub"];
+const awards = [
+  {
+    date: "Jul 2026",
+    title: "2nd Prize – Prompt To Play Game Jam 2026",
+    issuer: "VNGGames",
+  },
+  {
+    date: "Aug 2026",
+    title: "The Best Student of the Subject: Data Structures and Algorithms",
+    issuer: "University of Greenwich",
+  },
+];
+
+const skills = [
+  { group: "Programming", details: "C#, gameplay systems, AI, multiplayer (Photon Fusion)" },
+  { group: "Unity", details: "Unity 6 (URP), 2D/3D, physics, UI, custom Editor tools" },
+  { group: "Game Design", details: "Gameplay mechanics, level design, narrative, boss encounters, difficulty balancing, game feel" },
+  { group: "Tools", details: "Git/GitHub, Visual Studio, Photoshop, After Effects, Audition" },
+  { group: "Soft Skills", details: "Problem-solving, teamwork, time management, self-directed learning" },
+];
+
+const card = "rounded-sm border border-[var(--border-md)] bg-[var(--bg-card)] p-6 sm:p-7";
+const dateStyle = "text-xs leading-relaxed text-[var(--text-2)]";
+const contactLink = "inline-flex items-center gap-2 hover:text-[var(--text)] hover:underline";
+
+function SectionTitle({ icon: Icon, children }: { icon: LucideIcon; children: string }) {
+  return (
+    <div className="mb-6 flex items-center gap-3">
+      <span aria-hidden="true" className="h-px w-8 bg-[var(--primary)]" />
+      <Icon aria-hidden="true" size={16} className="text-[var(--primary)]" />
+      <h2 className="text-3xl">{children}</h2>
+    </div>
+  );
+}
 
 export default function ResumePage() {
   return (
     <main className="min-h-screen pt-[60px]">
-      {/* ── HEADER ──────────────────────────────────────── */}
-      <div
-        className="relative border-b py-20 line-grid overflow-hidden"
-        style={{ borderColor: "var(--border-md)" }}
-      >
+      <header className="line-grid relative overflow-hidden border-b border-[var(--border-md)] py-20">
         <div
-          className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at top right, rgba(56,189,248,0.09) 0%, transparent 60%)",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px]"
+          style={{ background: "radial-gradient(ellipse at top right, rgba(56,189,248,0.09) 0%, transparent 60%)" }}
         />
 
-        <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <div className="flex items-start justify-between flex-wrap gap-6">
-            <div>
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-8 h-px" style={{ background: "var(--primary)" }} />
-                <span
-                  className="text-[10px] tracking-[0.3em]"
-                  style={{ color: "var(--primary)", fontFamily: "var(--font-mono)" }}
-                >
-                  CAREER HISTORY
-                </span>
-              </div>
-              <h1
-                className="text-[clamp(52px,9vw,110px)] leading-[0.88] mb-4"
-                style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-              >
-                Resume
-              </h1>
-            </div>
-
+        <div className="relative mx-auto max-w-5xl px-6 lg:px-12">
+          <div className="flex flex-wrap items-start justify-between gap-6">
+            <h1 className="text-[clamp(52px,9vw,110px)] leading-[0.88]">Resume</h1>
             <a
               href="/CV_NguyenHoangGiaBao_UnityGameDeveloper.pdf"
               download
-              className="flex items-center gap-2 px-5 py-3 border text-[11px] tracking-[0.12em] transition-all duration-200 hover:border-[var(--primary)] hover:text-[var(--primary)] mt-4"
-              style={{
-                fontFamily: "var(--font-mono)",
-                color: "var(--text-2)",
-                borderColor: "var(--border-md)",
-                borderRadius: "2px",
-              }}
+              className="inline-flex items-center gap-2 rounded-sm border border-[var(--border-md)] px-5 py-3 text-[11px] tracking-[0.12em] text-[var(--text-2)] transition-colors hover:border-[var(--primary)] hover:text-[var(--text)]"
             >
-              <Download size={12} /> DOWNLOAD PDF
+              <Download aria-hidden="true" size={14} /> DOWNLOAD PDF
             </a>
           </div>
 
-          {/* Bio strip */}
-          <div
-            className="mt-8 pt-8 border-t"
-            style={{ borderColor: "var(--border-md)" }}
-          >
-            <h2
-              className="text-2xl mb-1"
-              style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-            >
-              Nguyen Hoang Gia Bao
-            </h2>
-            <p
-              className="text-xs tracking-[0.12em] mb-4"
-              style={{ color: "var(--primary)", fontFamily: "var(--font-mono)" }}
-            >
-              UNITY GAME DEVELOPER · HO CHI MINH CITY, VIETNAM
+          <div className="mt-8 border-t border-[var(--border-md)] pt-8">
+            <h2 className="mb-1 text-2xl">Nguyen Hoang Gia Bao</h2>
+            <p className="mb-4 text-xs uppercase tracking-[0.12em] text-[var(--primary)]">
+              Unity Game Developer
             </p>
-            <p
-              className="text-sm leading-[1.85] max-w-2xl"
-              style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}
-            >
-              Unity Game Developer at Rainbow5S Game Studio, currently completing a
-              Game Programming diploma at VTC Academy while studying Computing at the
-              University of Greenwich. Shipped four Unity titles spanning 2D platformer,
-              2D top-down ARPG, and first-person 3D co-op survival, implementing gameplay
-              systems including NavMesh-driven wildlife AI, melee combat with hitbox
-              timing, and authoritative multiplayer networking via Photon Fusion in a
-              4-player co-op survival game. Now contributing to shipped titles as part
-              of a professional studio team.
+            <p className="max-w-2xl text-sm leading-[1.85] text-[var(--text-2)]">
+              My Unity projects span 2D action platformers, top-down action RPGs, and 3D co-op
+              survival horror. At Rainbow 5S Game Studio, I developed a game from prototype to
+              final build. My studio work also includes programming reward and level progression
+              systems in C# for casual and puzzle games and building Unity Editor tools that
+              help my team create and validate levels.
             </p>
 
-            <div className="flex items-center gap-5 mt-4">
-              <span
-                className="flex items-center gap-1.5 text-[11px]"
-                style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}
-              >
-                <MapPin size={11} /> Ho Chi Minh City, Vietnam
+            <address className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-xs not-italic text-[var(--text-2)]">
+              <span className="inline-flex items-center gap-2">
+                <MapPin aria-hidden="true" size={14} /> Ho Chi Minh City, Vietnam
               </span>
-              <span
-                className="flex items-center gap-1.5 text-[11px]"
-                style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}
-              >
-                bao.nhgia05@gmail.com
-              </span>
-            </div>
+              <a href="mailto:bao.nhgia05@gmail.com" className={contactLink}>
+                <Mail aria-hidden="true" size={14} /> bao.nhgia05@gmail.com
+              </a>
+              <a href="tel:+84779772309" className={contactLink}>
+                <Phone aria-hidden="true" size={14} /> 0779772309
+              </a>
+              <a href="https://github.com/B4O2309" className={contactLink}>
+                <Github aria-hidden="true" size={14} /> B4O2309
+              </a>
+            </address>
+            <Link href="/projects" className="mt-5 inline-flex items-center gap-2 text-xs text-[var(--text)] hover:underline">
+              View game projects <ArrowRight aria-hidden="true" size={14} />
+            </Link>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-12 py-16 space-y-16">
-
-        {/* ── SKILLS ──────────────────────────────────────── */}
+      <div className="mx-auto max-w-5xl space-y-16 px-6 py-16 lg:px-12">
         <section>
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-px" style={{ background: "var(--primary)" }} />
-            <h2
-              className="text-3xl"
-              style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-            >
-              Skills
-            </h2>
-          </div>
-
-          <div
-            className="p-6 border"
-            style={{
-              background: "var(--bg-card)",
-              borderColor: "var(--border-md)",
-              borderRadius: "2px",
-            }}
-          >
-            <p
-              className="text-[10px] tracking-[0.25em] mb-4 flex items-center gap-2"
-              style={{ color: "var(--game)", fontFamily: "var(--font-mono)" }}
-            >
-              <Gamepad2 size={10} /> GAME DEVELOPMENT
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {gameSkills.map((s) => (
-                <Tag key={s} variant="game">{s}</Tag>
-              ))}
-            </div>
-          </div>
-
-          <div
-            className="mt-6 p-6 border"
-            style={{
-              background: "var(--bg-card)",
-              borderColor: "var(--border-md)",
-              borderRadius: "2px",
-            }}
-          >
-            <p
-              className="text-[10px] tracking-[0.25em] mb-4 flex items-center gap-2"
-              style={{ color: "var(--tool)", fontFamily: "var(--font-mono)" }}
-            >
-              <Wrench size={10} /> TOOLS & PRODUCTION
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {toolSkills.map((s) => (
-                <span
-                  key={s}
-                  className="px-2.5 py-1 text-[11px] tracking-[0.06em] border transition-colors duration-200 hover:border-[var(--tool)] hover:text-[var(--tool)]"
-                  style={{
-                    background: "var(--tool-dim)",
-                    borderColor: "rgba(201,150,63,0.18)",
-                    color: "var(--text-2)",
-                    fontFamily: "var(--font-mono)",
-                    borderRadius: "2px",
-                  }}
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── GOALS ────────────────────────────────────── */}
-        <section>
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-px" style={{ background: "var(--primary)" }} />
-            <Target size={16} style={{ color: "var(--primary)" }} />
-            <h2
-              className="text-3xl"
-              style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-            >
-              Goals
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div
-              className="p-7 border"
-              style={{
-                background: "var(--bg-card)",
-                borderColor: "var(--border-md)",
-                borderRadius: "2px",
-              }}
-            >
-              <p
-                className="text-[10px] tracking-[0.25em] mb-5"
-                style={{ color: "var(--primary)", fontFamily: "var(--font-mono)" }}
-              >
-                SHORT-TERM
-              </p>
-              <ul className="space-y-3">
-                {[
-                  "Land an internship or fresher role at a game studio, contributing to a live title reaching real players",
-                  "Deepen Unity and C# expertise in gameplay systems, AI, and networked multiplayer in a production environment",
-                  "Apply skills built across solo and team projects — NavMesh AI, Photon Fusion, melee combat systems — to real shipped products",
-                  "Grow from building things independently into a developer capable of shipping games as part of a team",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[11px] leading-relaxed" style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>
-                    <span style={{ color: "var(--primary)", flexShrink: 0 }}>▸</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div
-              className="p-7 border"
-              style={{
-                background: "var(--bg-card)",
-                borderColor: "var(--border-md)",
-                borderRadius: "2px",
-              }}
-            >
-              <p
-                className="text-[10px] tracking-[0.25em] mb-5"
-                style={{ color: "var(--primary)", fontFamily: "var(--font-mono)" }}
-              >
-                LONG-TERM
-              </p>
-              <ul className="space-y-3">
-                {[
-                  "Ship a game reaching real players, built with polished gameplay systems and a world worth exploring",
-                  "Grow into a senior gameplay programmer specialising in game feel, AI, and systems design",
-                  "Lead development on an original title, either inside a studio or built independently",
-                  "Keep making games leaving a lasting impression on the people who play them",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[11px] leading-relaxed" style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>
-                    <span style={{ color: "var(--primary)", flexShrink: 0 }}>▸</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* ── EXPERIENCE ───────────────────────────────── */}
-        {mockJobs.length > 0 && (
-          <section>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-8 h-px" style={{ background: "var(--primary)" }} />
-              <Briefcase size={16} style={{ color: "var(--primary)" }} />
-              <h2
-                className="text-3xl"
-                style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-              >
-                Experience
-              </h2>
-            </div>
-
-            <div className="space-y-5">
-              {mockJobs.map((job) => (
-                <div
-                  key={job.id}
-                  className="border p-7"
-                  style={{ background: "var(--bg-card)", borderColor: "var(--border-md)", borderRadius: "2px" }}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-                    <h3 className="text-xl" style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}>
-                      {job.jobTitle}
-                    </h3>
-                    <span className="text-[10px] tracking-[0.2em]" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                      {job.startDate} — {job.endDate ?? "Present"}
-                    </span>
-                  </div>
-                  <p className="text-[11px] mb-1" style={{ color: "var(--game)", fontFamily: "var(--font-mono)" }}>
-                    {job.company}
-                  </p>
-                  <p className="flex items-center gap-1.5 text-[11px] mb-4" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                    <MapPin size={10} /> {job.location}
-                  </p>
-                  <p className="text-[12px] leading-relaxed mb-4" style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>
-                    {job.summary}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {job.tags.map((tag) => (
-                      <Tag key={tag} variant="game">{tag}</Tag>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* ── PROJECTS ─────────────────────────────────── */}
-        <section>
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-px" style={{ background: "var(--primary)" }} />
-            <Gamepad2 size={16} style={{ color: "var(--primary)" }} />
-            <h2
-              className="text-3xl"
-              style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-            >
-              Projects
-            </h2>
-          </div>
-
+          <SectionTitle icon={Briefcase}>Work Experience</SectionTitle>
           <div className="space-y-5">
-
-            {/* Eden Isle */}
-            <div
-              className="border p-7"
-              style={{ background: "var(--bg-card)", borderColor: "var(--border-md)", borderRadius: "2px" }}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-                <h3 className="text-xl" style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}>
-                  Eden Isle
-                </h3>
-                <span className="text-[10px] tracking-[0.2em]" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                  2026 · ~3 months (ongoing)
-                </span>
-              </div>
-              <p className="text-[11px] mb-1" style={{ color: "var(--game)", fontFamily: "var(--font-mono)" }}>
-                Game Developer · 3-person Team
-              </p>
-              <p className="text-[11px] mb-4" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                Unity · C# · Photon Fusion · Photon Voice · 3D URP
-              </p>
-              <ul className="space-y-2.5">
-                {[
-                  "Built a first-person player controller covering walk, sprint, crouch, and jump with acceleration curves, networked across all 4 clients via Photon Fusion, with footstep sound emission scaled to movement speed to feed directly into the animal AI perception system.",
-                  "Implemented 5 wildlife species (Wolf, Bear, Deer, Rabbit, Toucan) on a shared C# state-machine base (Wander → Suspect → Flee/Chase) structured so each species overrides only the behaviour it needs, with runtime day/night multipliers shifting vision range, hearing sensitivity, and activity patterns per-animal without duplicating state logic.",
-                  "Solved the networked tree-fall problem by building a spatial-grid index for near-O(1) nearest-tree lookup across hundreds of terrain trees, spawning proxy mesh objects animated in sync on all clients from a single network tick, and designing a late-join snapshot letting players connecting mid-session see the world as-is with no animations replaying.",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[11px] leading-relaxed" style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>
-                    <span style={{ color: "var(--game)", flexShrink: 0, marginTop: 1 }}>▸</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* The World Rift */}
-            <div
-              className="border p-7"
-              style={{ background: "var(--bg-card)", borderColor: "var(--border-md)", borderRadius: "2px" }}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-                <h3 className="text-xl" style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}>
-                  The World Rift: Shadow of Chaos
-                </h3>
-                <span className="text-[10px] tracking-[0.2em]" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                  2025 · ~3 months
-                </span>
-              </div>
-              <p className="text-[11px] mb-1" style={{ color: "var(--game)", fontFamily: "var(--font-mono)" }}>
-                Game Developer & Designer · 2-person Team
-              </p>
-              <p className="text-[11px] mb-4" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                Unity · C# · 2D Top-down ARPG
-              </p>
-              <ul className="space-y-2.5">
-                {[
-                  "Owned the entire non-combat progression loop by implementing shop buy/sell transaction logic, an NPC dialogue system with branching trees and boss cutscene hooks, and a chest system with randomised loot quality driving the gold economy across 4 distinct regions.",
-                  "Wrote the main narrative and 2 branching endings, designed 3 boss encounters (Infernal Hydra, Darian, Sir Kael), and built all environment scenes for Elyndra Village, The Dungeon, and The Inner Abyss in Unity's tilemap system, freeing the one other team member to focus entirely on the combat and character controller systems.",
-                  "Designed the Warrior class end-to-end: defined lore, visual direction, and all attack patterns (basic attack, parry/block, 3 active skills), then configured purchased VFX and SFX assets to match each skill's timing and impact feel, and designed the Warrior HUD covering HP/MP orbs, skill hotbar, and EXP bar.",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[11px] leading-relaxed" style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>
-                    <span style={{ color: "var(--game)", flexShrink: 0, marginTop: 1 }}>▸</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Ashen's Blade */}
-            <div
-              className="border p-7"
-              style={{ background: "var(--bg-card)", borderColor: "var(--border-md)", borderRadius: "2px" }}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-                <h3 className="text-xl" style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}>
-                  Ashen&apos;s Blade
-                </h3>
-                <span className="text-[10px] tracking-[0.2em]" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                  2025 · ~1 month
-                </span>
-              </div>
-              <p className="text-[11px] mb-1" style={{ color: "var(--game)", fontFamily: "var(--font-mono)" }}>
-                Solo Developer
-              </p>
-              <p className="text-[11px] mb-4" style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                Unity · C# · 2D Side-scrolling Platformer
-              </p>
-              <ul className="space-y-2.5">
-                {[
-                  "Shipped a complete 3-map, 3-boss 2D platformer solo in ~1 month, delivering a full game loop from Main Menu through boss fights to Win Screen using purchased asset store assets integrated and configured entirely in-engine.",
-                  "Built a charge-based skill system (Dash, Heal, Power Burst) with independent cooldown timers and a composable HUD prefab reused unchanged across all 3 maps, reducing per-scene setup to asset swaps only.",
-                  "Implemented multi-layer parallax scrolling and a click-driven NPC dialogue system as standalone C# components, both shipping unchanged across all 3 maps and 2 NPC interactions without modification.",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[11px] leading-relaxed" style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>
-                    <span style={{ color: "var(--game)", flexShrink: 0, marginTop: 1 }}>▸</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-          </div>
-        </section>
-
-        {/* ── EDUCATION ────────────────────────────────── */}
-        <section>
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-px" style={{ background: "var(--primary)" }} />
-            <GraduationCap size={16} style={{ color: "var(--primary)" }} />
-            <h2
-              className="text-3xl"
-              style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-            >
-              Education
-            </h2>
-          </div>
-
-          <div className="space-y-5">
-            {mockEducation.map((edu) => (
-              <div
-                key={edu.id}
-                className="group border p-7 transition-all duration-200 hover:border-[var(--border-hi)]"
-                style={{
-                  background: "var(--bg-card)",
-                  borderColor: "var(--border-md)",
-                  borderRadius: "2px",
-                }}
-              >
-                <h3
-                  className="text-xl mb-1 group-hover:text-[var(--primary)] transition-colors duration-200"
-                  style={{ fontFamily: "var(--font-display)", color: "var(--text)" }}
-                >
-                  {edu.school}
-                </h3>
-                <div
-                  className="flex items-center gap-1.5 text-[11px] mb-4"
-                  style={{ color: "var(--text-3)", fontFamily: "var(--font-mono)" }}
-                >
-                  <Calendar size={10} />
-                  {edu.startDate} — {edu.endDate ?? "Present"}
+            {mockJobs.map((job) => (
+              <article key={job.id} className={card}>
+                <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-xl">{job.jobTitle}</h3>
+                  <p className={dateStyle}>{job.startDate} — {job.endDate ?? "Present"}</p>
                 </div>
-                <p
-                  className="text-[12px] leading-relaxed mb-4"
-                  style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)" }}
-                >
-                  {edu.summary}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {edu.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-              </div>
+                <p className="mb-4 text-sm text-[var(--text)]">{job.company}</p>
+                <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-2)] marker:text-[var(--primary)]">
+                  {job.responsibilities.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </article>
             ))}
           </div>
+        </section>
+
+        <section>
+          <SectionTitle icon={GraduationCap}>Education</SectionTitle>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {mockEducation.map((edu) => (
+              <article key={edu.id} className={card}>
+                <h3 className="mb-2 text-xl">{edu.school}</h3>
+                <p className={dateStyle}>{edu.startDate} — {edu.endDate ?? "Present"}</p>
+                <p className="mb-1 mt-4 text-sm">{edu.summary}</p>
+                {edu.tags.map((tag) => <p key={tag} className="text-sm text-[var(--text-2)]">{tag}</p>)}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <SectionTitle icon={Award}>Honors &amp; Awards</SectionTitle>
+          <ul className="space-y-5">
+            {awards.map((award) => (
+              <li key={award.title} className={card}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-xl leading-tight">{award.title}</h3>
+                  <span className={dateStyle}>{award.date}</span>
+                </div>
+                <p className="mt-1 text-sm text-[var(--text-2)]">{award.issuer}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <SectionTitle icon={Gamepad2}>Skills</SectionTitle>
+          <dl className="divide-y divide-[var(--border-md)] border-y border-[var(--border-md)]">
+            {skills.map((skill) => (
+              <div key={skill.group} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-5">
+                <dt className="text-sm font-semibold">{skill.group}</dt>
+                <dd className="text-sm leading-relaxed text-[var(--text-2)]">{skill.details}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section>
+          <SectionTitle icon={Languages}>Languages</SectionTitle>
+          <dl className="grid gap-5 sm:grid-cols-2">
+            <div className={card}>
+              <dt className="text-sm font-semibold">Vietnamese</dt>
+              <dd className="mt-1 text-sm text-[var(--text-2)]">Native</dd>
+            </div>
+            <div className={card}>
+              <dt className="text-sm font-semibold">English</dt>
+              <dd className="mt-1 text-sm text-[var(--text-2)]">VSTEP B2</dd>
+            </div>
+          </dl>
         </section>
       </div>
 

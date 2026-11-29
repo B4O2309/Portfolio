@@ -1830,7 +1830,7 @@ The current notification system is fire-and-forget — if the client is offline 
 
 
 
-export const mockJobs: Job[] = [
+export const mockJobs: (Job & { responsibilities: string[] })[] = [
 
   {
 
@@ -1838,13 +1838,21 @@ export const mockJobs: Job[] = [
 
     jobTitle: "Unity Game Developer",
 
-    company: "Rainbow5S Game Studio",
+    company: "Rainbow 5S Game Studio",
 
     location: "Ho Chi Minh City, Vietnam",
 
     summary:
 
-      "Working as a Unity Game Developer at Rainbow5S Game Studio, contributing to gameplay systems and features in Unity/C# on the studio's active projects.",
+      "Developed a Unity game from prototype to final build.",
+
+    responsibilities: [
+      "Developed and maintained C# gameplay systems for casual and puzzle games, including boosters, rewards, and level progression.",
+      "Built reusable components and custom Unity Editor tools to help the team create, validate, and revise levels.",
+      "Implemented in-game UI and tutorial flows, and fixed bugs affecting gameplay and navigation.",
+      "Integrated advertising and analytics through the studio’s shared game framework.",
+      "Tuned controls, animations, and visual effects to make player actions feel more responsive.",
+    ],
 
     content: "",
 
@@ -1872,17 +1880,15 @@ export const mockEducation: Education[] = [
 
     id: 1,
 
-    school: "University of Greenwich — Computing",
+    school: "University of Greenwich",
 
-    summary:
-
-      "Pursuing a Bachelor's in Computing focused on software engineering, algorithms, and systems design. Using the theoretical foundation here to better understand the engineering behind games, from data structures powering game logic to the network architecture underlying multiplayer systems. Every module gets applied to something I'm actively building.",
+    summary: "Major in Computing",
 
     content: "",
 
-    tags: ["Computing", "Software Engineering", "Algorithms", "Web Development", "Systems Design"],
+    tags: ["GPA 3.7/4.0"],
 
-    startDate: "2023",
+    startDate: "Sep 2023",
 
     endDate: "Expected Jul 2027",
 
@@ -1898,19 +1904,17 @@ export const mockEducation: Education[] = [
 
     id: 2,
 
-    school: "VTC Academy — Game Development",
+    school: "VTC Academy",
 
-    summary:
-
-      "Diploma in Game Programming (expected Nov 2026), focused entirely on building games with Unity and C#. Completed multiple projects solo and in teams, spanning 2D side-scrollers, top-down ARPGs, and a first-person multiplayer survival horror game. Built gameplay systems including NavMesh AI, Photon Fusion multiplayer networking, combat mechanics, and full production pipelines taking a game from concept to playable build.",
+    summary: "Major in Game Development",
 
     content: "",
 
-    tags: ["Unity", "C#", "Game Programming", "AI Systems", "Multiplayer", "Game Design", "2D", "3D"],
+    tags: ["GPA 89.94/100"],
 
-    startDate: "2024",
+    startDate: "Jul 2024",
 
-    endDate: "Expected Nov 2026",
+    endDate: "Nov 2026",
 
     order: 2,
 
