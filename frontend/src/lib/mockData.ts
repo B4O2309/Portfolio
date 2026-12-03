@@ -9,6 +9,57 @@ import type { Project, BlogPostListItem, Job, Education, MediaItem } from "@/typ
 export const mockProjects: Project[] = [
 
   {
+    id: 8,
+    title: "Corhair’s Cut",
+    slug: "corhairs-cut",
+    description:
+      "A first-person pirate adventure for 1–4 players. Sail one ship together, haul treasure back to port and vote on how to break a blockade to bring a merchant ship home.",
+    content: `## Overview
+
+I built Corhair’s Cut as my Game Programming capstone at VTC Academy. Each treasure voyage starts at the harbour with a chart and a sales target. One crewmate can hold the helm while another goes ashore for a chest. Back at the dock, the sale adds gold to a shared purse that the crew can spend on supplies or a new ship.
+
+## Gameplay
+
+- **Treasure voyages.** Each chart draws three islands from a set of ten, one each for scouting, salvage and a stronghold. The crew votes at the harbour before taking the next contract.
+- **Encounters at sea.** A drifting trader gives the crew a reason to stop. A squall calls for steady steering, while a Kraken or a boarding party pulls crewmates away from their usual stations.
+- **Blockade campaign.** The crew votes to break the harbour chain with cannon fire or land a party to lower it at the winch. Both routes open a passage for the merchant ship, which the crew then escorts to port.
+
+## My Contributions
+
+- **Multiplayer cargo.** I used FishNet to synchronize each chest’s location, carrier and cargo slot in a single update. Players see the same chest move from the beach to a crewmate’s hands, onto the deck and into the hold.
+- **Ship movement.** I smoothed the movement of the ship and its passengers on remote clients and synchronized buoyancy with the weather-driven waves so crewmates could move around on a rolling deck.
+- **Voyage generation.** I used a shared seed to select and place the three islands for each trip, then built the sea encounters and island enemies that crews meet along the route.
+- **Shipboard interactions.** I implemented loading and firing individual cannons and a six-slot hotbar that lets players equip or drop items for a crewmate.
+
+## Multiplayer Testing
+
+I tested the Windows 0.6.8 lobby with a host and three clients running on one PC. In a cargo test, only the seller saw the receipt, while every crewmate saw the new balance. I also checked that a voyage stayed docked until the last vote came in.`,
+    category: "game",
+    tags: ["Unity", "FishNet", "Co-op", "C#", "URP", "Windows"],
+    github: null,
+    liveUrl: null,
+    image: "/corhairscut/cover.jpg",
+    featured: true,
+    order: 0,
+    year: "2026",
+    role: "Unity Game Developer",
+    team: "Solo",
+    duration: "~4 months",
+    createdAt: "2026-07-29T00:00:00Z",
+    updatedAt: "2026-12-01T00:00:00Z",
+    media: [
+      { type: "video", url: "https://www.youtube.com/embed/5iVxHgDnA2I", thumbnail: "/corhairscut/cover.jpg", caption: "Corhair’s Cut — Official Trailer" },
+      { type: "image", url: "/corhairscut/cover.jpg", caption: "Corhair’s Cut overlooking the home port and a ship moored at the dock" },
+      { type: "image", url: "/corhairscut/sea-chart.jpg", caption: "The sea chart tracks the crew’s ship, home port and islands" },
+      { type: "image", url: "/corhairscut/boarding-party.jpg", caption: "A raider sloop pulls alongside a crewmate on deck" },
+      { type: "image", url: "/corhairscut/havana.jpg", caption: "Havana’s waterfront seen from the beach" },
+      { type: "image", url: "/corhairscut/treasure-haul.jpg", caption: "Carrying a recovered chest along the dock at home port" },
+      { type: "image", url: "/corhairscut/shipwright.jpg", caption: "Inspecting the pirate galleon in the shipwright’s catalogue" },
+      { type: "image", url: "/corhairscut/kraken.jpg", caption: "A Kraken tentacle rises from a marked whirlpool beside the boat" },
+    ],
+  },
+
+  {
 
     id: 1,
 

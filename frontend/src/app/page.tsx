@@ -16,14 +16,14 @@ import { HeroName } from "@/components/HeroName";
 import { mockProjects } from "@/lib/mockData";
 
 const stats = [
-  { value: "4+", label: "Unity Titles" },
+  { value: `${mockProjects.filter((project) => project.tags.includes("Unity")).length}+`, label: "Unity Titles" },
   { value: "1+", label: "Years Building" },
   { value: "2D/3D", label: "Genres" },
   { value: "HCM", label: "City, Vietnam" },
 ];
 
 const webSkills  = ["React", "TypeScript", "Node.js", "MongoDB", "Socket.io", "Zustand", "Tailwind CSS", "Express", "REST API", "Zod"];
-const gameSkills = ["Unity", "C#", "Photon Fusion", "Photon Voice", "2D", "3D", "NavMesh AI", "Animation State Machine", "URP"];
+const gameSkills = ["Unity", "C#", "FishNet", "Photon Fusion", "Photon Voice", "2D", "3D", "NavMesh AI", "Animation State Machine", "URP"];
 const toolSkills = ["Adobe Photoshop", "Adobe After Effects", "Adobe Audition", "Aseprite", "Figma", "GitHub"];
 
 export default function HomePage() {
